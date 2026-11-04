@@ -58,7 +58,7 @@ const perguntas = [
   },
   {
     p: "Posso trocar ou devolver?",
-    r: "Pode. Compra pela internet dá direito a arrependimento em até 7 dias corridos após receber, sem precisar justificar. Peça com defeito a gente resolve sempre. A exceção é a peça feita sob medida a partir do seu arquivo ou personalizada com nome — essa não tem como revender. Os detalhes estão na página de Trocas e devoluções.",
+    r: "Pode. Compra pela internet dá direito a arrependimento em até 7 dias corridos após receber, sem precisar justificar. Peça com defeito a gente resolve sempre. A exceção é a peça feita sob medida a partir do seu arquivo ou personalizada com nome — essa não tem como revender. Quer trocar por outra peça, sem defeito nenhum? Também fazemos — nesse caso o frete da troca fica com você. Os detalhes estão na página de Política de devolução.",
   },
   {
     p: "Como cuido da peça?",

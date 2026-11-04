@@ -625,6 +625,9 @@ export default function CheckoutClient() {
               <label className="flex cursor-pointer items-start gap-3 text-xs text-silver-400">
                 <input type="checkbox" required className="mt-0.5 accent-cyan-400" />
                 <span>
+                  {/* A política de devolução entra aqui porque é aqui que a
+                      pergunta nasce: "e se não servir?" vem dois minutos antes
+                      de pagar, e até agora não havia para onde clicar. */}
                   Li e aceito os{" "}
                   <Link
                     href="/termos"
@@ -632,6 +635,14 @@ export default function CheckoutClient() {
                     className="text-cyan-400 underline-offset-2 hover:underline"
                   >
                     termos de compra
+                  </Link>
+                  ,{" "}
+                  <Link
+                    href="/trocas"
+                    target="_blank"
+                    className="text-cyan-400 underline-offset-2 hover:underline"
+                  >
+                    a política de devolução
                   </Link>{" "}
                   e a{" "}
                   <Link

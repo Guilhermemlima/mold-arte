@@ -52,10 +52,12 @@ const PRONTAS: { pergunta: string; resposta: string }[] = [
   {
     pergunta: "Posso trocar ou devolver?",
     resposta:
-      "Pode: 7 dias corridos depois de receber, sem precisar justificar. Peça " +
-      "com defeito a gente refaz ou devolve o valor. Peça feita sob medida não " +
-      "tem direito de arrependimento, mas defeito continua coberto. Detalhes em /trocas.",
-  },
+      "Três casos, e o frete muda em cada um. Mudou de ideia em até 7 dias: " +
+      "devolvemos tudo, frete incluído. Peça com defeito: a gente refaz ou " +
+      "devolve o valor, por nossa conta, em até 90 dias. Quer trocar por outra " +
+      "peça sem haver defeito: também fazemos, mas aí o frete fica com você. " +
+      "Detalhes em /trocas.",
+},
   {
     pergunta: "Quero uma peça personalizada",
     resposta:

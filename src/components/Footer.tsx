@@ -17,7 +17,7 @@ const help = [
   // comprou, e o motivo número um de mensagem no WhatsApp.
   { href: "/pedido", label: "Acompanhar meu pedido" },
   { href: "/duvidas", label: "Dúvidas frequentes" },
-  { href: "/trocas", label: "Trocas e devoluções" },
+  { href: "/trocas", label: "Política de devolução" },
   { href: "/termos", label: "Termos de compra" },
   { href: "/privacidade", label: "Política de privacidade" },
   { href: "/contato", label: "Prazos e envio" },

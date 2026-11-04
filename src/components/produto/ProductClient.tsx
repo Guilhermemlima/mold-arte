@@ -597,11 +597,23 @@ export default function ProductClient({ product }: { product: Product }) {
                 </div>
                 <div>
                   <h3 className="font-display text-base font-bold text-white">
-                    Trocas
+                    Devolução e troca
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-silver-400">
-                    Chegou danificada? Manda a foto em até 7 dias que a gente
-                    reimprime e reenvia sem custo.
+                    Chegou danificada? Manda a foto que a gente reimprime e
+                    reenvia sem custo. Mudou de ideia em até 7 dias? Devolvemos
+                    tudo. Quer trocar por outra peça, sem haver defeito? Também
+                    dá — nesse caso o frete fica com você.
+                  </p>
+                  {/* O link vive aqui porque é aqui que a dúvida aparece:
+                      "e se não servir?" é pensado olhando a peça, não depois. */}
+                  <p className="mt-2 text-sm leading-relaxed text-silver-400">
+                    <Link
+                      href="/trocas"
+                      className="text-cyan-400 underline-offset-2 hover:underline"
+                    >
+                      Ler a política de devolução
+                    </Link>
                   </p>
                 </div>
               </div>

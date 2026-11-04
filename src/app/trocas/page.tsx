@@ -5,9 +5,10 @@ import { Atualizado, Destaque, Lista, Secao } from "@/components/TextoLegal";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Trocas e devoluções",
+  title: "Política de devolução",
   description:
-    "Como devolver, trocar ou pedir reembolso na Moldarte 3D: prazos, o que fazer e quem paga o frete.",
+    "Política de devolução e troca da Moldarte 3D: prazos de arrependimento e " +
+    "defeito, como pedir e quem paga o frete em cada caso.",
 };
 
 export default function TrocasPage() {
@@ -15,9 +16,9 @@ export default function TrocasPage() {
     <>
       <PageHeader
         eyebrow="Depois da compra"
-        title="Trocas e devoluções"
-        description="Chegou errado, quebrado ou você mudou de ideia? Aqui está o caminho, com prazos e quem paga o quê."
-        breadcrumbs={[{ label: "Trocas e devoluções" }]}
+        title="Política de devolução"
+        description="Chegou errado, quebrado, ou você mudou de ideia? Aqui está o caminho de cada caso, com os prazos e quem paga o frete."
+        breadcrumbs={[{ label: "Política de devolução" }]}
       />
 
       <div className="container-x pb-24">
@@ -90,7 +91,33 @@ export default function TrocasPage() {
             </p>
           </Secao>
 
-          <Secao numero={5} titulo="Como pedir">
+          {/* Troca por vontade do cliente é cortesia, não obrigação legal —
+              e é o único caso em que o frete pode ficar com ele. Por isso a
+              seção vem depois das três que a lei cobre: lida em ordem, fica
+              claro o que é direito e o que é gentileza. */}
+          <Secao numero={5} titulo="Quero trocar por outra peça">
+            <p>
+              Mudou de ideia sobre a cor, o tamanho ou a peça em si, sem haver
+              defeito nenhum? A gente faz a troca. Não é obrigação legal — é
+              porque preferimos você com a peça certa na mão.
+            </p>
+            <Lista
+              itens={[
+                "A peça precisa voltar sem uso e com a embalagem, do jeito que chegou.",
+                "O frete da troca fica por sua conta: o de devolver a peça e o de enviar a nova.",
+                "Havendo diferença de preço entre as duas peças, ela é acertada antes do envio.",
+                "Peça personalizada — com nome, logo ou feita a partir de arquivo seu — não entra na troca, porque não há para quem revendê-la.",
+              ]}
+            />
+            <Destaque>
+              Isto vale só para troca por escolha sua. Se a peça chegou quebrada,
+              errada ou com defeito, o frete é por nossa conta — nos dois
+              sentidos — e o mesmo vale na desistência dentro dos 7 dias, em que
+              a lei manda devolver tudo o que você pagou, frete incluído.
+            </Destaque>
+          </Secao>
+
+          <Secao numero={6} titulo="Como pedir">
             <p>
               Chame no WhatsApp{" "}
               <a
@@ -118,7 +145,7 @@ export default function TrocasPage() {
             </p>
           </Secao>
 
-          <Secao numero={6} titulo="Prazo do reembolso">
+          <Secao numero={7} titulo="Prazo do reembolso">
             <p>
               Confirmada a devolução, o reembolso sai em até 10 dias úteis, pelo
               mesmo meio do pagamento. Em cartão, o estorno pode aparecer só na

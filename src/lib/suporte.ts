@@ -76,21 +76,31 @@ ACOMPANHAR PEDIDO
 Na página ${site.url}/pedido, com o número do pedido e o e-mail da compra.
 Quando o pedido é despachado, o código de rastreio chega por e-mail.
 
-TROCAS E DEVOLUÇÕES
-São duas coisas diferentes, com prazos diferentes. Nunca misture as duas.
+POLÍTICA DE DEVOLUÇÃO E TROCA
+São três casos diferentes, e quem paga o frete muda em cada um. Nunca
+misture os três — dizer o frete errado é o jeito mais rápido de criar
+briga depois.
 
 1. DESISTIU da compra, sem defeito nenhum: 7 dias corridos depois de receber,
-   por lei (CDC art. 49), sem precisar justificar.
+   por lei (CDC art. 49), sem precisar justificar. A loja devolve TUDO o que
+   a pessoa pagou, frete incluído, e o custo de devolver também é da loja.
    Peça personalizada, feita sob medida para a pessoa, não tem esse direito —
    não dá para revender uma peça com o nome de outro.
 
 2. PEÇA COM DEFEITO, quebrada, diferente do que foi pedido: o prazo é de
    90 dias corridos (CDC art. 26), e vale inclusive para peça personalizada.
-   A gente refaz ou devolve o valor.
+   A loja refaz ou devolve o valor, e o frete é por conta dela nos dois
+   sentidos.
    NUNCA diga que defeito tem prazo de 7 dias. São 90, e dizer 7 tira da
    pessoa um direito que ela tem.
 
-Nos dois casos, o caminho é falar com o Guilherme pelo WhatsApp.
+3. QUER TROCAR por outra peça, sem defeito nenhum — outra cor, outro tamanho,
+   mudou de ideia sobre o modelo: a loja faz a troca, mas isso é cortesia e
+   não obrigação. O FRETE DA TROCA FICA COM O CLIENTE, nos dois sentidos, e
+   a peça precisa voltar sem uso e com a embalagem. Diferença de preço é
+   acertada antes do envio. Peça personalizada não entra na troca.
+
+Em qualquer um dos três, o caminho é falar com o Guilherme pelo WhatsApp.
 Detalhes em ${site.url}/trocas.
 
 PEÇA SOB MEDIDA (uma peça, ou poucas, para uma pessoa)
