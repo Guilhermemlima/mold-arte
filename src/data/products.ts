@@ -65,6 +65,10 @@ export type Product = {
   pesoGramas?: number;
   /** Peso por tamanho, quando os tamanhos pesam diferente. */
   pesoPorTamanho?: Record<string, number>;
+  /** Medida da peça pronta, do tamanho base. Vazio = não cadastrada. */
+  dimensoes?: string;
+  /** Medida por tamanho: a ficha acompanha o tamanho que está escolhido. */
+  dimensaoPorTamanho?: Record<string, string>;
   featured?: boolean;
   isNew?: boolean;
   bestSeller?: boolean;
@@ -594,6 +598,10 @@ function traduz(linha: LinhaVitrine): Product {
     : [];
 
   const specs = [
+    // A medida vem antes de tudo: é a primeira pergunta de quem compra peça
+    // que nunca viu de perto. Fica de fora quando não foi cadastrada —
+    // melhor um campo a menos do que um campo vazio.
+    linha.dimensoes ? { label: "Dimensões", value: linha.dimensoes } : null,
     linha.tamanhos.length
       ? {
           label: "Tamanhos",
@@ -638,6 +646,12 @@ function traduz(linha: LinhaVitrine): Product {
       (linha.tamanhos ?? [])
         .filter((t) => (t.pesoGramas ?? 0) > 0)
         .map((t) => [t.nome, t.pesoGramas as number]),
+    ),
+    dimensoes: linha.dimensoes || undefined,
+    dimensaoPorTamanho: Object.fromEntries(
+      (linha.tamanhos ?? [])
+        .filter((t) => t.dimensoes)
+        .map((t) => [t.nome, t.dimensoes as string]),
     ),
     specs,
     options,

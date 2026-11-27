@@ -27,7 +27,23 @@ export type LinhaVitrine = {
   categoriaSlug: string;
   modo: "apartir" | "unico" | "consulta";
   preco: number;
-  tamanhos: { nome: string; preco: number; adicional: number; pesoGramas?: number }[];
+  tamanhos: {
+    nome: string;
+    preco: number;
+    adicional: number;
+    pesoGramas?: number;
+    /** Medida da peça pronta nesse tamanho, já escrita ("12 × 8 × 20 cm"). */
+    dimensoes?: string;
+  }[];
+  /**
+   * Medida da peça pronta, do tamanho base.
+   *
+   * Vem escrita do Precifica em vez de três números porque não toda peça se
+   * descreve por altura, largura e profundidade: anel se descreve por
+   * diâmetro, e placa por espessura. O campo guarda a frase como ela deve
+   * ser lida.
+   */
+  dimensoes?: string;
   /**
    * Peso da peça em gramas, sem embalagem.
    *

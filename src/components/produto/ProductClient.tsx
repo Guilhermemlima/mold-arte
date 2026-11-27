@@ -105,6 +105,15 @@ export default function ProductClient({ product }: { product: Product }) {
     openCart();
   };
 
+  // A medida segue o tamanho escolhido: quem clica em "G" quer ler a altura
+  // do G, não a do P. Sem tamanho escolhido, vale a do tamanho base.
+  const especificacoes = useMemo(() => {
+    const doTamanho = product.dimensaoPorTamanho?.[selected["Tamanho"] ?? ""];
+    if (!doTamanho) return product.specs;
+    const outras = product.specs.filter((s) => s.label !== "Dimensões");
+    return [{ label: "Dimensões", value: doTamanho }, ...outras];
+  }, [product.specs, product.dimensaoPorTamanho, selected]);
+
   // Miniaturas: usa as fotos reais quando existirem, senão gera 4 variações.
   const gallery = product.images.length > 0 ? product.images : [0, 1, 2, 3];
 
@@ -535,7 +544,7 @@ export default function ProductClient({ product }: { product: Product }) {
 
             {tab === "especificacoes" && (
               <dl className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
-                {product.specs.map((spec) => (
+                {especificacoes.map((spec) => (
                   <div
                     key={spec.label}
                     className="flex items-center justify-between border-b border-white/6 pb-3"
