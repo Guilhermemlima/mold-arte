@@ -4,7 +4,10 @@
     {
       "name": "moldarte3d",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000,
       "autoPort": true
     },
@@ -12,7 +15,7 @@
       "name": "precifica-local",
       "runtimeExecutable": "node",
       "runtimeArgs": [
-        "C:\\Users\\COMPUT~1\\AppData\\Local\\Temp\\claude\\C--Users-computador-Desktop-Precifica--o-de-impressoes\\70a94d42-a58f-43a6-b158-65b7a275ea68\\scratchpad\\serve.js",
+        "C:\\Users\\COMPUT~1\\AppData\\Local\\Temp\\claude\\d6c222af2dfbdc85\\95f1a38c-ec46-4188-80de-b0c21f644132\\scratchpad\\serve.js",
         "C:\\Users\\computador\\Desktop\\Precificação de impressoes",
         "8765"
       ],
@@ -21,7 +24,9 @@
     {
       "name": "moldarte3d-prod",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["start"],
+      "runtimeArgs": [
+        "start"
+      ],
       "port": 3000,
       "autoPort": true
     }
