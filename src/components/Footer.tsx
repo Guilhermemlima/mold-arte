@@ -10,6 +10,7 @@ const institutional = [
   { href: "/brindes", label: "Brindes para empresas" },
   { href: "/contato", label: "Contato" },
   { href: "/loja", label: "Todos os produtos" },
+  { href: "/avaliacoes", label: "Avaliações de clientes" },
 ];
 
 const help = [

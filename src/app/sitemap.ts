@@ -24,6 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Página de dúvidas responde no Google a pergunta que a pessoa digita
     // antes de comprar, então precisa estar no mapa do site.
     "/duvidas",
+    // Prova social reunida: e a pagina que responde "da para confiar?" antes
+    // de a pessoa escolher a peca.
+    "/avaliacoes",
     "/termos",
     "/privacidade",
     "/trocas",

@@ -111,6 +111,26 @@ async function responde(requisicao: Request) {
       return NextResponse.json({ ok: true, jaTinha: true, codigo: aval.cupom });
     }
 
+    // Nem duas avaliações do mesmo pedido. Desde que dá para avaliar a loja
+    // além da peça, o mesmo pedido pode render duas avaliações com foto — e
+    // sem esta trava renderia dois cupons de 10%, saindo do seu bolso por uma
+    // compra só. O agradecimento é por pedido, não por formulário preenchido.
+    const rIrmas = await fetch(
+      `${supabaseUrl}/rest/v1/avaliacoes?select=cupom` +
+        `&pedido_id=eq.${encodeURIComponent(aval.pedido_id)}` +
+        `&cupom=not.is.null&limit=1`,
+      { headers: cabecalhos(), cache: "no-store" },
+    );
+    const irmas = rIrmas.ok ? ((await rIrmas.json()) as { cupom: string }[]) : [];
+    if (irmas[0]?.cupom) {
+      return NextResponse.json({
+        ok: true,
+        jaTinha: true,
+        doMesmoPedido: true,
+        codigo: irmas[0].cupom,
+      });
+    }
+
     // 2. O e-mail de quem avaliou vem do pedido
     const rPedido = await fetch(
       `${supabaseUrl}/rest/v1/pedidos_loja?select=cliente&id=eq.${encodeURIComponent(aval.pedido_id)}&limit=1`,

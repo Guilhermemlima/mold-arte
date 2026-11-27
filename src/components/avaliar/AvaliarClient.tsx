@@ -2,11 +2,29 @@
 
 import { useState } from "react";
 import AvisoDeEmail from "@/components/AvisoDeEmail";
+import { SLUG_DA_LOJA } from "@/lib/avaliacoes-publico";
 import Link from "next/link";
 import { cx } from "@/lib/format";
 import { site, whatsappLink } from "@/lib/site";
 
 type Item = { slug: string; nome: string; tamanho: string | null };
+
+/**
+ * A loja entra como mais um cartão, no fim.
+ *
+ * Avaliar a peça e avaliar a experiência são perguntas diferentes: a peça
+ * responde "ficou boa?", a loja responde "dá para confiar?". Quem chega pela
+ * primeira vez no site precisa da segunda, e nenhuma avaliação de peça
+ * responde isso sozinha.
+ *
+ * Vem depois das peças de propósito: a pessoa abriu o link para falar do que
+ * comprou, e pedir primeiro a nota da empresa é pedir antes de entregar.
+ */
+const A_LOJA: Item = {
+  slug: SLUG_DA_LOJA,
+  nome: "E a Moldarte, como foi?",
+  tamanho: null,
+};
 
 /** Mesmo limite do servidor. */
 const MAX_FOTOS = 3;
@@ -34,7 +52,8 @@ export default function AvaliarClient({
     );
   }
 
-  const tudoFeito = itens.every((i) => feitas[i.slug]);
+  // O "pronto" conta a loja junto: ela é parte do mesmo convite.
+  const tudoFeito = [...itens, A_LOJA].every((i) => feitas[i.slug]);
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
@@ -47,6 +66,14 @@ export default function AvaliarClient({
           aoEnviar={() => setFeitas((p) => ({ ...p, [item.slug]: true }))}
         />
       ))}
+
+      <UmaPeca
+        chave={chave}
+        item={A_LOJA}
+        daLoja
+        pronta={Boolean(feitas[A_LOJA.slug])}
+        aoEnviar={() => setFeitas((p) => ({ ...p, [A_LOJA.slug]: true }))}
+      />
 
       {tudoFeito && (
         <div className="glass border-glow rounded-3xl p-8 text-center">
@@ -74,11 +101,14 @@ function UmaPeca({
   item,
   pronta,
   aoEnviar,
+  daLoja,
 }: {
   chave: string;
   item: Item;
   pronta: boolean;
   aoEnviar: () => void;
+  /** Muda as perguntas: a loja não tem acabamento, tem atendimento. */
+  daLoja?: boolean;
 }) {
   const [nota, setNota] = useState(0);
   const [passando, setPassando] = useState(0);
@@ -250,7 +280,11 @@ function UmaPeca({
             onChange={(e) => setComentario(e.target.value)}
             rows={4}
             maxLength={1500}
-            placeholder="O acabamento, o tamanho, se chegou bem embalada, se serviu para o que você queria…"
+            placeholder={
+              daLoja
+                ? "O atendimento, o tempo que levou, como chegou embalada, se foi fácil comprar…"
+                : "O acabamento, o tamanho, se chegou bem embalada, se serviu para o que você queria…"
+            }
             className="w-full resize-y rounded-xl border border-white/10 bg-navy-900 px-4 py-3 text-sm leading-relaxed text-white outline-none transition-colors placeholder:text-muted focus:border-cyan-400/60"
           />
         </div>
@@ -258,7 +292,8 @@ function UmaPeca({
         {/* Fotos, opcional */}
         <div>
           <span className="mb-2 block text-xs font-medium uppercase tracking-wider text-silver-400">
-            Fotos da peça <span className="normal-case text-muted">(opcional)</span>
+            {daLoja ? "Fotos" : "Fotos da peça"}{" "}
+            <span className="normal-case text-muted">(opcional)</span>
           </span>
 
           <div className="flex flex-wrap gap-2.5">

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { dono, insere } from "@/lib/admin";
-import { pedidoPelaChave } from "@/lib/avaliacoes";
+import { pedidoPelaChave, SLUG_DA_LOJA } from "@/lib/avaliacoes";
 
 /**
  * Avaliação de quem comprou.
@@ -48,8 +48,11 @@ export async function POST(requisicao: Request) {
   }
 
   const slug = String(corpo.slug ?? "").trim();
-  // Só vale avaliar o que estava neste pedido.
-  const comprou = (pedido.itens ?? []).some((i) => i.slug === slug);
+  // Só vale avaliar o que estava neste pedido — ou a loja, que todo mundo que
+  // comprou pode avaliar. A chave do pedido já é a prova de que comprou; o
+  // atendimento e o prazo não pertencem a nenhuma peça em particular.
+  const daLoja = slug === SLUG_DA_LOJA;
+  const comprou = daLoja || (pedido.itens ?? []).some((i) => i.slug === slug);
   if (!comprou) {
     return NextResponse.json(
       { ok: false, recado: "Essa peça não estava no seu pedido." },

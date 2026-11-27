@@ -39,6 +39,12 @@ export async function pedidoPelaChave(chave: string): Promise<PedidoNoBanco | nu
   }
 }
 
+// Mora em `avaliacoes-publico` porque o formulário, que roda no navegador,
+// também precisa dela — e este arquivo é `server-only`.
+import { SLUG_DA_LOJA } from "./avaliacoes-publico";
+export { SLUG_DA_LOJA };
+
+
 export type Avaliacao = {
   nome: string;
   nota: number;
@@ -49,7 +55,7 @@ export type Avaliacao = {
 };
 
 /** As avaliações aprovadas de um produto, para a página dele. */
-export async function avaliacoesDoProduto(slug: string): Promise<Avaliacao[]> {
+export async function avaliacoesDoProduto(slug: string, limite = 30): Promise<Avaliacao[]> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) return [];
@@ -58,7 +64,7 @@ export async function avaliacoesDoProduto(slug: string): Promise<Avaliacao[]> {
     const r = await fetch(
       `${url}/rest/v1/avaliacoes?select=nome,nota,comentario,criado_em,fotos` +
         `&slug=eq.${encodeURIComponent(slug)}&aprovada=is.true` +
-        "&order=criado_em.desc&limit=30",
+        `&order=criado_em.desc&limit=${limite}`,
       {
         headers: { apikey: anon, Authorization: `Bearer ${anon}` },
         // Avaliação nova não precisa aparecer no segundo seguinte, mas também
@@ -68,6 +74,45 @@ export async function avaliacoesDoProduto(slug: string): Promise<Avaliacao[]> {
     );
     if (!r.ok) return [];
     return (await r.json()) as Avaliacao[];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * As avaliações da loja — do atendimento, do prazo, da embalagem.
+ *
+ * São as que falam da experiência inteira, e não de uma peça. Quem chega pela
+ * primeira vez quer saber se a loja entrega; isso nenhuma avaliação de peça
+ * responde sozinha.
+ */
+export async function avaliacoesDaLoja(limite = 40): Promise<Avaliacao[]> {
+  return avaliacoesDoProduto(SLUG_DA_LOJA, limite);
+}
+
+/**
+ * As peças avaliadas, com o endereço, para montar a página de avaliações.
+ *
+ * Exclui a loja: lá ela aparece na sua própria seção, e misturar as duas numa
+ * lista só faria a pessoa ler "atendimento ótimo" embaixo da foto de um vaso.
+ */
+export async function avaliacoesRecentesDePecas(limite = 24) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anon) return [];
+
+  try {
+    const r = await fetch(
+      `${url}/rest/v1/avaliacoes?select=nome,nota,comentario,criado_em,fotos,slug` +
+        `&slug=neq.${encodeURIComponent(SLUG_DA_LOJA)}&aprovada=is.true` +
+        `&order=criado_em.desc&limit=${limite}`,
+      {
+        headers: { apikey: anon, Authorization: `Bearer ${anon}` },
+        next: { revalidate: 60 },
+      },
+    );
+    if (!r.ok) return [];
+    return (await r.json()) as (Avaliacao & { slug: string })[];
   } catch {
     return [];
   }
