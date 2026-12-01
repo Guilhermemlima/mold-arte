@@ -223,8 +223,28 @@ function daVercel() {
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? daVercel() ?? site.url;
 
+/**
+ * Link que abre o WhatsApp com a mensagem já escrita.
+ *
+ * O endereço é `api.whatsapp.com/send`, e não o `wa.me`, por um motivo
+ * concreto: o `wa.me` é um encurtador, e quem clica nele passa por um
+ * redirecionamento antes de chegar ao aplicativo. Esse salto remontava o
+ * endereço e aplicava uma segunda camada de codificação por cima da nossa —
+ * a mensagem chegava no celular como "Ol%C3%A1%21 Vim pelo site", com os
+ * códigos crus no lugar dos acentos. Dá para saber que a segunda camada não
+ * era nossa: `encodeURIComponent` nunca transforma "!" em "%21", e o "!"
+ * chegava codificado.
+ *
+ * `api.whatsapp.com/send` é a outra forma que a própria WhatsApp documenta,
+ * entrega no mesmo lugar e não tem a etapa do redirecionamento.
+ *
+ * A codificação continua sendo uma só, aqui. Se um dia a mensagem voltar a
+ * chegar com `%` à vista, o problema é de quem carregou o link (o navegador
+ * que mora dentro do Instagram faz isso), e não deste arquivo.
+ */
 export function whatsappLink(message: string) {
-  return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
+  const texto = encodeURIComponent(message);
+  return `https://api.whatsapp.com/send?phone=${site.contact.whatsapp}&text=${texto}`;
 }
 
 export const navLinks = [
